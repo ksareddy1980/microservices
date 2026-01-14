@@ -16,3 +16,28 @@ docker run -d -p 8080:8080 ksareddy1980/accounts:v1 (to run in detached mode)
 docker ps (to show all the running containers)
 docker ps -a (to show all the containers)
 docker start <container-id (can be given 2/3 chars)>
+-----------------------Build Packs---------------------------
+tasks.named('bootBuildImage') {
+imageName = "ksareddy1980/${project.name}:v1"
+publish = false
+}
+gradle bootBuildImage
+
+------------------Google JIB-----------------------------
+jib {
+from {
+image = 'eclipse-temurin:21'
+}
+to {
+image = "ksareddy1980/${project.name}:v1"
+}
+container {
+mainClass = 'com.key.cards.CardsApplication'
+}
+}
+gradle jibDockerBuild
+
+-----------------docker pull and push-------------------
+
+docker push ksareddy1980/cards:v1
+docker pull ksareddy1980/cards:v1

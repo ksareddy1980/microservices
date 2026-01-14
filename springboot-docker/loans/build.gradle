@@ -39,3 +39,7 @@ dependencies {
 tasks.named('test') {
 	useJUnitPlatform()
 }
+tasks.named('bootBuildImage') {
+	imageName = "ksareddy1980/${project.name}:v1"
+	publish = false
+}
