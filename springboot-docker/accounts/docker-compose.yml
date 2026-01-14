@@ -1,0 +1,40 @@
+services:
+  accounts:
+    image: ksareddy1980/accounts:v1
+    container_name: accounts
+    ports:
+      - "8080:8080"
+    deploy:
+      resources:
+        limits:
+          memory: 700M
+    networks:
+      - keybank
+
+  cards:
+    image: ksareddy1980/cards:v1
+    container_name: cards
+    ports:
+      - "9000:9000"
+    deploy:
+      resources:
+        limits:
+          memory: 700M
+    networks:
+      - keybank
+
+  loans:
+    image: ksareddy1980/loans:v1
+    container_name: loans
+    ports:
+      - "8090:8090"
+    deploy:
+      resources:
+        limits:
+          memory: 700M
+    networks:
+      - keybank
+
+networks:
+  keybank:
+    driver: bridge
