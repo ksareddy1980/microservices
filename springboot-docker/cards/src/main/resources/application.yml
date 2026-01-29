@@ -4,7 +4,7 @@ spring:
   application:
     name: cards
   datasource:
-    url: jdbc:mysql://localhost:3306/Key_Bank
+    url: jdbc:mysql://host.docker.internal:3309/cardsdb
     driverClassName: com.mysql.cj.jdbc.Driver
     username: root
     password: root

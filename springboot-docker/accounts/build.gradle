@@ -2,6 +2,7 @@ plugins {
 	id 'java'
 	id 'org.springframework.boot' version '4.0.1'
 	id 'io.spring.dependency-management' version '1.1.7'
+	id 'com.google.cloud.tools.jib' version '3.4.0'  // Updated to latest stable version
 }
 
 group = 'com.key'
@@ -42,6 +43,20 @@ dependencies {
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
+
 tasks.named('test') {
 	useJUnitPlatform()
+}
+jib {
+	from {
+		image = 'eclipse-temurin:21'
+	}
+	to {
+		image = "ksareddy1980/${project.name}:v1"
+	}
+	container {
+		mainClass = 'com.key.accounts.AccountsApplication'  // Removed .set() as it's not needed here
+		ports = ['8080']
+		creationTime = 'USE_CURRENT_TIMESTAMP'  // Removed .set() as it's not needed here
+	}
 }
